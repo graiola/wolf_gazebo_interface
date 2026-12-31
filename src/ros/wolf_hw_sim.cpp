@@ -274,11 +274,9 @@ namespace wolf_gazebo_interface
       gazebo::physics::LinkPtr base_link = sim_model_->GetLink(gt_data_.frame_id);
       if(base_link != nullptr)
       {
-        //Set velocities and accelerations only for the base link:
+        // Freeze the base pose and zero its linear and angular velocities; acceleration is not set here.
         base_link->SetLinearVel(ignition::math::Vector3d::Zero);
-        //base_link->SetLinearAccel(ignition::math::Vector3d::Zero); // Deprecated in gazebo9
         base_link->SetAngularVel(ignition::math::Vector3d::Zero);
-        //base_link->SetAngularAccel(ignition::math::Vector3d::Zero); // Deprecated in gazebo9
       }
     }
 
